@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎤</text></svg>">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="brand" href="{{ '/' | relative_url }}">🎤 {{ site.title }}</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+      <ul class="nav-menu" id="nav-menu">
+        {% for item in site.data.nav %}
+          {% if item.children %}
+            {% assign group_active = false %}
+            {% for child in item.children %}{% if page.url == child.url %}{% assign group_active = true %}{% endif %}{% endfor %}
+            <li class="has-sub{% if group_active %} active{% endif %}">
+              <button class="sub-toggle" aria-expanded="false">{{ item.title }} <span aria-hidden="true">▾</span></button>
+              <ul class="sub">
+                {% for child in item.children %}
+                  <li><a href="{{ child.url | relative_url }}"{% if page.url == child.url %} aria-current="page"{% endif %}>{{ child.title }}</a></li>
+                {% endfor %}
+              </ul>
+            </li>
+          {% else %}
+            <li{% if page.url == item.url %} class="active"{% endif %}><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </nav>
+  </header>
+
+  <main class="content">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <p>Comedy Courses · videos are third-party YouTube content, embedded for education and credited to their creators ·
+      <a href="https://github.com/rifaterdemsahin/comedy-courses">Source on GitHub</a></p>
+  </footer>
+
+  <script>
+    // Mobile menu + dropdowns (click to open, works for touch and keyboard)
+    const toggle = document.querySelector('.nav-toggle');
+    const menu = document.getElementById('nav-menu');
+    toggle.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open);
+    });
+    document.querySelectorAll('.sub-toggle').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const li = btn.parentElement;
+        const wasOpen = li.classList.contains('open');
+        document.querySelectorAll('.has-sub.open').forEach(x => { x.classList.remove('open'); x.querySelector('.sub-toggle').setAttribute('aria-expanded', 'false'); });
+        if (!wasOpen) { li.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+      });
+    });
+    document.addEventListener('click', () => document.querySelectorAll('.has-sub.open').forEach(x => x.classList.remove('open')));
+
+    // Turn YouTube thumbnail links (GitHub-friendly markdown) into playable embeds
+    document.querySelectorAll('main a > img[src*="img.youtube.com/vi/"]').forEach(img => {
+      const m = img.src.match(/img\.youtube\.com\/vi\/([\w-]{11})\//);
+      if (!m) return;
+      const a = img.parentElement;
+      const isShort = /\/shorts\//.test(a.href);
+      const wrap = document.createElement('div');
+      wrap.className = 'video' + (isShort ? ' short' : '');
+      const iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + m[1];
+      iframe.title = img.alt || 'YouTube video';
+      iframe.loading = 'lazy';
+      iframe.allow = 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      wrap.appendChild(iframe);
+      a.replaceWith(wrap);
+    });
+  </script>
+
+  <script type="module">
+    // Render ```mermaid code blocks as diagrams
+    const blocks = document.querySelectorAll('.language-mermaid code, pre code.language-mermaid');
+    if (blocks.length) {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs');
+      const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+      mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', securityLevel: 'loose' });
+      blocks.forEach(code => {
+        const host = code.closest('.language-mermaid') || code.parentElement;
+        const pre = document.createElement('pre');
+        pre.className = 'mermaid';
+        pre.textContent = code.textContent;
+        host.replaceWith(pre);
+      });
+      await mermaid.run({ querySelector: 'pre.mermaid' });
+    }
+  </script>
+</body>
+</html>

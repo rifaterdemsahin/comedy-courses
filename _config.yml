@@ -1,0 +1,26 @@
+title: Comedy Courses
+description: How comedy works and how to make it — ontology, joke writing, timing, design, and comedian case studies.
+baseurl: /comedy-courses
+url: https://rifaterdemsahin.github.io
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+plugins:
+  - jekyll-optional-front-matter
+  - jekyll-readme-index
+  - jekyll-relative-links
+  - jekyll-titles-from-headings
+  - jekyll-default-layout
+relative_links:
+  enabled: true
+  collections: false
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor

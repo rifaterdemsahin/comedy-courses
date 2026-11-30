@@ -1,0 +1,25 @@
+- title: Home
+  url: /
+- title: Lessons
+  children:
+    - { title: "1 · Ontology of Comedy", url: /lessons/01-ontology-of-comedy.html }
+    - { title: "2 · Anatomy of a Joke", url: /lessons/02-anatomy-of-a-joke.html }
+    - { title: "3 · Writing Jokes", url: /lessons/03-writing-jokes.html }
+    - { title: "4 · Timing & Delivery", url: /lessons/04-timing-and-delivery.html }
+    - { title: "5 · Designing Bits & Sets", url: /lessons/05-designing-a-set.html }
+    - { title: "6 · Workshop & Showcase", url: /lessons/06-workshop-and-showcase.html }
+- title: Comedians
+  children:
+    - { title: "All comedians", url: /comedians/ }
+    - { title: "Jimmy Carr", url: /comedians/jimmy-carr.html }
+    - { title: "Johnny Carson", url: /comedians/johnny-carson.html }
+    - { title: "Eddie Murphy", url: /comedians/eddie-murphy.html }
+    - { title: "Cem Yılmaz", url: /comedians/cem-yilmaz.html }
+- title: Class
+  children:
+    - { title: "Instructor guide", url: /class/instructor-guide.html }
+    - { title: "Worksheets & rubric", url: /class/worksheets.html }
+- title: Videos
+  url: /videos.html
+- title: Ontology
+  url: /ontology/

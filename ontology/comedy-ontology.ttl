@@ -1,0 +1,133 @@
+@prefix :     <https://rifaterdemsahin.github.io/comedy-courses/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://rifaterdemsahin.github.io/comedy-courses/ontology>
+    a owl:Ontology ;
+    rdfs:label "Comedy Ontology" ;
+    rdfs:comment "Entities and relations of comedy as taught in the comedy-courses class: from comedian and set down to setup, connector and punchline." .
+
+######## Classes ########
+
+:Comedian          a owl:Class ; rdfs:label "Comedian" .
+:Persona           a owl:Class ; rdfs:label "Persona" ;
+    rdfs:comment "The on-stage character whose attitude makes material believable." .
+:PointOfView       a owl:Class ; rdfs:label "Point of view" .
+:Audience          a owl:Class ; rdfs:label "Audience" ;
+    rdfs:comment "Shared knowledge and norms that decide what counts as a violation and what is benign." .
+:Norm              a owl:Class ; rdfs:label "Norm" .
+:Laugh             a owl:Class ; rdfs:label "Laugh" .
+
+:ComedicUnit       a owl:Class ; rdfs:label "Comedic unit" .
+:Set               a owl:Class ; rdfs:subClassOf :ComedicUnit ; rdfs:label "Set" .
+:Bit               a owl:Class ; rdfs:subClassOf :ComedicUnit ; rdfs:label "Bit" .
+:Joke              a owl:Class ; rdfs:subClassOf :ComedicUnit ; rdfs:label "Joke" .
+:Premise           a owl:Class ; rdfs:label "Premise" .
+
+:JokeComponent     a owl:Class ; rdfs:label "Joke component" .
+:Setup             a owl:Class ; rdfs:subClassOf :JokeComponent ; rdfs:label "Setup" .
+:TargetAssumption  a owl:Class ; rdfs:subClassOf :JokeComponent ; rdfs:label "Target assumption" .
+:Connector         a owl:Class ; rdfs:subClassOf :JokeComponent ; rdfs:label "Connector" ;
+    rdfs:comment "The ambiguous element that can be read two ways." .
+:Reinterpretation  a owl:Class ; rdfs:subClassOf :JokeComponent ; rdfs:label "Reinterpretation" .
+:Punchline         a owl:Class ; rdfs:subClassOf :JokeComponent ; rdfs:label "Punchline" .
+:PunchWord         a owl:Class ; rdfs:subClassOf :JokeComponent ; rdfs:label "Punch word" .
+:Tag               a owl:Class ; rdfs:subClassOf :JokeComponent ; rdfs:label "Tag" .
+
+:Technique         a owl:Class ; rdfs:label "Technique" .
+:Misdirection      a owl:Class ; rdfs:subClassOf :Technique ; rdfs:label "Misdirection" .
+:Reversal          a owl:Class ; rdfs:subClassOf :Technique ; rdfs:label "Reversal" .
+:Exaggeration      a owl:Class ; rdfs:subClassOf :Technique ; rdfs:label "Exaggeration" .
+:Literalism        a owl:Class ; rdfs:subClassOf :Technique ; rdfs:label "Literalism" .
+:Analogy           a owl:Class ; rdfs:subClassOf :Technique ; rdfs:label "Comparison / analogy" .
+:RuleOfThree       a owl:Class ; rdfs:subClassOf :Technique ; rdfs:label "Rule of three" .
+:Callback          a owl:Class ; rdfs:subClassOf :Technique ; rdfs:label "Callback" .
+:ActOut            a owl:Class ; rdfs:subClassOf :Technique ; rdfs:label "Act-out" .
+:SoundEffect       a owl:Class ; rdfs:subClassOf :Technique ; rdfs:label "Vocal sound effect" .
+:Saver             a owl:Class ; rdfs:subClassOf :Technique ; rdfs:label "Saver" ;
+    rdfs:comment "A line that gets a laugh from a joke that failed." .
+:RecurringFormat   a owl:Class ; rdfs:subClassOf :Technique ; rdfs:label "Recurring format / character" .
+
+:TimingElement     a owl:Class ; rdfs:label "Timing element" .
+:Beat              a owl:Class ; rdfs:subClassOf :TimingElement ; rdfs:label "Beat (pause before punch)" .
+:Hold              a owl:Class ; rdfs:subClassOf :TimingElement ; rdfs:label "Hold (pause after punch)" .
+:PaceChange        a owl:Class ; rdfs:subClassOf :TimingElement ; rdfs:label "Pace change" .
+
+:HumorTheory       a owl:Class ; rdfs:label "Humor theory" .
+:Violation         a owl:Class ; rdfs:label "Violation" ;
+    rdfs:comment "A breach of a norm: social, logical, linguistic, physical or moral." .
+:BenignFrame       a owl:Class ; rdfs:label "Benign frame" ;
+    rdfs:comment "What makes a violation okay: distance, weak commitment to the norm, or an alternative norm." .
+
+:ComedicForm       a owl:Class ; rdfs:label "Comedic form" .
+
+######## Object properties ########
+
+:performs        a owl:ObjectProperty ; rdfs:domain :Comedian ; rdfs:range :Set .
+:hasPersona      a owl:ObjectProperty ; rdfs:domain :Comedian ; rdfs:range :Persona .
+:hasPointOfView  a owl:ObjectProperty ; rdfs:domain :Persona  ; rdfs:range :PointOfView .
+:containsBit     a owl:ObjectProperty ; rdfs:domain :Set      ; rdfs:range :Bit .
+:containsJoke    a owl:ObjectProperty ; rdfs:domain :Bit      ; rdfs:range :Joke .
+:hasPremise      a owl:ObjectProperty ; rdfs:domain :Bit      ; rdfs:range :Premise .
+:hasSetup        a owl:ObjectProperty ; rdfs:domain :Joke     ; rdfs:range :Setup .
+:hasPunchline    a owl:ObjectProperty ; rdfs:domain :Joke     ; rdfs:range :Punchline .
+:hasTag          a owl:ObjectProperty ; rdfs:domain :Joke     ; rdfs:range :Tag .
+:creates         a owl:ObjectProperty ; rdfs:domain :Setup    ; rdfs:range :TargetAssumption .
+:containsConnector a owl:ObjectProperty ; rdfs:domain :Setup  ; rdfs:range :Connector .
+:reveals         a owl:ObjectProperty ; rdfs:domain :Punchline ; rdfs:range :Reinterpretation .
+:endsWith        a owl:ObjectProperty ; rdfs:domain :Punchline ; rdfs:range :PunchWord .
+:rereads         a owl:ObjectProperty ; rdfs:domain :Reinterpretation ; rdfs:range :Connector .
+:usesTechnique   a owl:ObjectProperty ; rdfs:range :Technique .
+:usesTiming      a owl:ObjectProperty ; rdfs:range :TimingElement .
+:references      a owl:ObjectProperty ; rdfs:domain :Callback ; rdfs:range :Joke .
+:violates        a owl:ObjectProperty ; rdfs:domain :Joke     ; rdfs:range :Norm .
+:framedBy        a owl:ObjectProperty ; rdfs:domain :Joke     ; rdfs:range :BenignFrame .
+:dependsOn       a owl:ObjectProperty ; rdfs:domain :Joke     ; rdfs:range :Audience .
+:holdsNorm       a owl:ObjectProperty ; rdfs:domain :Audience ; rdfs:range :Norm .
+:produces        a owl:ObjectProperty ; rdfs:domain :Audience ; rdfs:range :Laugh .
+:specializesIn   a owl:ObjectProperty ; rdfs:domain :Comedian ; rdfs:range :ComedicForm .
+
+######## Individuals: theories ########
+
+:SuperiorityTheory     a :HumorTheory ; rdfs:label "Superiority theory" .
+:ReliefTheory          a :HumorTheory ; rdfs:label "Relief theory" .
+:IncongruityTheory     a :HumorTheory ; rdfs:label "Incongruity theory" .
+:BenignViolationTheory a :HumorTheory ; rdfs:label "Benign violation theory" ;
+    rdfs:comment "McGraw & Warren (2010): humor arises when something is a violation and benign at the same time." .
+
+######## Individuals: forms ########
+
+:OneLiner       a :ComedicForm ; rdfs:label "One-liner" .
+:Observational  a :ComedicForm ; rdfs:label "Observational" .
+:Storytelling   a :ComedicForm ; rdfs:label "Storytelling" .
+:Monologue      a :ComedicForm ; rdfs:label "Topical monologue" .
+:Physical       a :ComedicForm ; rdfs:label "Physical comedy" .
+:CharacterComedy a :ComedicForm ; rdfs:label "Character comedy" .
+
+######## Individuals: comedians (case studies) ########
+
+:JimmyCarr a :Comedian ;
+    rdfs:label "Jimmy Carr" ;
+    :specializesIn :OneLiner ;
+    :usesTechnique [ a :Misdirection ] , [ a :Literalism ] ;
+    :usesTiming    [ a :Hold ] .
+
+:JohnnyCarson a :Comedian ;
+    rdfs:label "Johnny Carson" ;
+    :specializesIn :Monologue , :CharacterComedy ;
+    :usesTechnique [ a :Saver ] , [ a :RecurringFormat ; rdfs:label "Carnac the Magnificent" ] ;
+    :usesTiming    [ a :Hold ] , [ a :Beat ] .
+
+:EddieMurphy a :Comedian ;
+    rdfs:label "Eddie Murphy" ;
+    :specializesIn :Storytelling , :CharacterComedy ;
+    :usesTechnique [ a :ActOut ] , [ a :SoundEffect ] , [ a :Callback ] ;
+    :usesTiming    [ a :PaceChange ] .
+
+:CemYilmaz a :Comedian ;
+    rdfs:label "Cem Yılmaz" ;
+    :specializesIn :Observational , :Physical , :Storytelling ;
+    :usesTechnique [ a :ActOut ] , [ a :SoundEffect ] , [ a :Exaggeration ] , [ a :Callback ] ;
+    :usesTiming    [ a :PaceChange ] .
